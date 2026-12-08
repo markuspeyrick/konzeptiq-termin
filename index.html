@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vielen Dank – Die Skalierer Group</title>
+</head>
+<body>
+<div style="word-wrap: break-word; word-break: break-word;font-family:Verdana,arial,Helvetica,sans-serif;font-size:13px;max-width:640px;padding:8px">
+   <div style="font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: normal; margin: 0" id="danke">Vielen Dank – wir freuen uns auf unser Gespräch.</div>
+   <div style="font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: normal; margin: 0">
+    <br>
+   </div>
+   <div style="font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: normal; margin: 0">
+    Zoom-Link: <a href="https://us06web.zoom.us/j/8974210313?pwd=ueGx1OhW4jWaSOsQI9D5HK23ckaRvi.1">Hier geht es zu Ihrem Zoom-Raum</a>
+   </div>
+   <div style="font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: normal; margin: 0">
+    <br>
+   </div>
+   <div style="font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: normal; margin: 0">Mit freundlichen Grüßen</div>
+   <div style="font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: normal; margin: 0">Mandy Weiß</div>
+   <div style="font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: normal; margin: 0">
+    <br>
+   </div>
+   <div style="font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: normal; margin: 0">Die Skalierer Group</div>
+   <div style="font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: normal; margin: 0">c/o Regus Management GmbH</div>
+   <div style="font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: normal; margin: 0">Ellipson Haus, Ruhrallee 9</div>
+   <div style="font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: normal; margin: 0">44139 Dortmund</div>
+   <div style="font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: normal; margin: 0">Telefon: +49 2325 - 6998100</div>
+   <div style="font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: normal; margin: 0">
+    <br>
+   </div>
+   <div style="font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: normal; margin: 0">E-Mail: hello@dieskalierergroup.de</div>
+   <div style="font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: normal; margin: 0">
+    Internet: <a href="https://www.dieskalierergroup.de">www.dieskalierergroup.de</a>
+   </div>
+   <div style="font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: normal; margin: 0">
+    <br>
+   </div>
+   <div style="font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: normal; margin: 0">Vertretungsberechtigte Person: Markus Peyrick</div>
+   <div style="font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: normal; margin: 0">USt-IdNr.: DE352318964</div>
+</div>
+<script>
+(function () {
+  // >>> Nach dem Bau des Hook-Zaps hier die Catch-Hook-URL eintragen (https://hooks.zapier.com/hooks/catch/...). <<<
+  var HOOK_URL = 'HOOK_URL_HIER_EINTRAGEN';
+
+  var q = new URLSearchParams(location.search);
+  function p(k) { return (q.get(k) || '').trim().slice(0, 120); }
+  var pid = p('pid'), eid = p('eid'), anrede = p('a'), name = p('n'), firma = p('f'), zeit = p('t'), datum = p('d');
+  if (anrede !== 'Herr' && anrede !== 'Frau') anrede = '';
+  if (!/^\d{1,2}:\d{2}$/.test(zeit)) zeit = '';
+  if (!/^\d{2}\.\d{2}\.\d{4}$/.test(datum)) datum = '';
+
+  // Dankeszeile (nur textContent, nie innerHTML -> keine Einschleusung über URL-Parameter)
+  var heute = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date());
+  var wann = '';
+  if (zeit) wann = ' ' + ((datum && datum !== heute) ? 'am ' + datum + ' um ' : 'heute um ') + zeit + ' Uhr';
+  var wer = (anrede || name) ? ', ' + (anrede ? anrede + ' ' : '') + name : '';
+  document.getElementById('danke').textContent = 'Vielen Dank' + wer + ' – wir freuen uns auf unser Gespräch' + wann + '.';
+
+  // Teilnahme melden: nur bei echtem Seitenaufruf mit JavaScript (Mail-Scanner führen meist kein JS aus)
+  if (!/^\d{10,25}$/.test(pid) || !/^\d{10,25}$/.test(eid)) return;      // ohne gültige IDs nichts melden
+  if (HOOK_URL.indexOf('https://hooks.zapier.com/') !== 0) return;       // Hook noch nicht eingetragen -> nur Dankeseite
+  if (navigator.webdriver) return;                                        // Headless-Browser/Scanner ignorieren
+  var key = 'ja-' + eid;
+  try { if (localStorage.getItem(key)) return; } catch (e) {}            // Reload/Doppelklick im selben Browser: nicht erneut melden
+
+  var klick = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(new Date()).replace(',', '');
+  function fire() {
+    if (document.visibilityState === 'hidden') { document.addEventListener('visibilitychange', fire, { once: true }); return; }
+    var u = new URL(HOOK_URL);
+    u.searchParams.set('pid', pid); u.searchParams.set('eid', eid);
+    u.searchParams.set('anrede', anrede); u.searchParams.set('name', name); u.searchParams.set('firma', firma);
+    u.searchParams.set('zeit', zeit); u.searchParams.set('datum', datum); u.searchParams.set('klick', klick);
+    try { localStorage.setItem(key, klick); } catch (e) {}
+    try { fetch(u.toString(), { method: 'GET', mode: 'no-cors', keepalive: true }); }
+    catch (e) { (new Image()).src = u.toString(); }
+  }
+  setTimeout(fire, 1200);
+})();
+</script>
+</body>
+</html>
